@@ -2,9 +2,18 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>KronoGrid · Control comercial</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23E63329'/%3E%3Cpath d='M9 9h6v6H9zM17 9h6v6h-6zM9 17h6v6H9z' fill='%23fff'/%3E%3Ccircle cx='20' cy='20' r='4' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="icons/favicon-32.png">
+<!-- App instalable (Android / iPhone) -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0d1117">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="KronoGrid">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="description" content="KronoGrid: desempeño del equipo comercial en vivo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
@@ -24,6 +33,12 @@ button,input,select,textarea{font:inherit;color:inherit}
 a{color:var(--blue);text-decoration:none}
 ::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:var(--line2);border-radius:9px}::-webkit-scrollbar-track{background:transparent}
 
+/* ── App instalada: respeta la muesca y la barra inferior del teléfono */
+@supports (padding:env(safe-area-inset-top)){
+  body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+  .app{height:calc(100vh - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+}
+@media (display-mode:standalone){html,body{overscroll-behavior-y:none}}
 /* ── Layout */
 .app{display:grid;grid-template-columns:232px 1fr;height:100vh;overflow:hidden}
 .side{background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;overflow-y:auto}
@@ -217,5 +232,11 @@ tbody tr.sel td{background:rgba(230,51,41,.07)}
 <script src="config.js"></script>
 <script src="handlers.js"></script>
 <script src="app.js"></script>
+<script>
+  // Hace la app instalable en Android/iPhone (solo funciona en https, como GitHub Pages)
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+    window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+  }
+</script>
 </body>
 </html>
